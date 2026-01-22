@@ -1,0 +1,44 @@
+{
+	"id": "f831f616-04d1-4de7-970f-6da0fa4f327c",
+	"name": "New Collection",
+	"timestamp": "2026-01-22T10:13:02.851Z",
+	"collection_id": "39958513-011752a0-97e2-47bb-89e0-3718a8cf595b",
+	"folder_id": "39958513-0102b869-3bda-4933-a158-3d030ebbe3cc",
+	"environment_id": "0",
+	"totalPass": 0,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-01-22T10:13:02.243Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "b29af981-c76c-40cb-befa-2a298c41b72a",
+			"name": "http://localhost:5000/api/auth/register",
+			"url": "http://localhost:5000/api/auth/register",
+			"time": 145,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				145
+			],
+			"allTests": [
+				{}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 145,
+	"collection": {
+		"requests": [
+			{
+				"id": "b29af981-c76c-40cb-befa-2a298c41b72a",
+				"method": "POST"
+			}
+		]
+	}
+}
