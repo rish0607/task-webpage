@@ -1,15 +1,14 @@
 import Navbar from "./Navbar";
-import TodoList from "./Todolist";
-import Profile from "./Profile";
+import TodoList from "./TodoList";
 
 const Dashboard = () => {
   return (
     <>
       <Navbar />
-      <div className="container mt-4">
-        <Profile />
-        <hr />
-        <TodoList />
+      <div className="container mt-5 d-flex justify-content-center">
+        <div style={{ width: "900px" }}>
+          <TodoList />
+        </div>
       </div>
     </>
   );

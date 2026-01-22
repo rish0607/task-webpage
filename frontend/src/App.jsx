@@ -3,6 +3,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register";
 import Dashboard from "./components/Dashboard.jsx";
 import ProtectedRoutes from "./components/ProtectedRoutes";
+import Profile from "./components/Profile.jsx";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
 
         <Route element={<ProtectedRoutes />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/profile" element={<Profile/>} />
         </Route>
       </Routes>
     </BrowserRouter>

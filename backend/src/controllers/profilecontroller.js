@@ -2,7 +2,7 @@ import { pool } from "../config/db.js";
 
 export const getProfile = async (req, res) => {
   const user = await pool.query(
-    "SELECT id,name,email FROM users WHERE id=$1",
+    "SELECT name,email FROM users WHERE id=$1",
     [req.user.id]
   );
   res.json(user.rows[0]);

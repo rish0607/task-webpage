@@ -10,46 +10,78 @@ const TodoList = () => {
   }, []);
 
   const addTodo = async () => {
+    if (!title.trim()) return;
+
     const todo = await api.post("/todos", { title });
     setTodos([...todos, todo]);
     setTitle("");
   };
 
-  const toggle = async (id, completed) => {
-    await api.put(`/todos/${id}`, { completed: !completed });
-    setTodos(
-      todos.map(t => t.id === id ? { ...t, completed: !completed } : t)
-    );
-  };
-
-  const remove = async (id) => {
+  const deleteTodo = async (id) => {
     await api.delete(`/todos/${id}`);
-    setTodos(todos.filter(t => t.id !== id));
+    setTodos(todos.filter((t) => t.id !== id));
   };
 
   return (
-    <div>
-      <h4>Todos</h4>
-      <input
-        value={title}
-        onChange={e => setTitle(e.target.value)}
-        placeholder="New todo"
-      />
-      <button onClick={addTodo}>Add</button>
+    <div className="card shadow-sm">
+      <div className="card-body">
+        <h5 className="card-title">Tasks</h5>
 
-      <ul>
-        {todos.map(t => (
-          <li key={t.id}>
-            <input
-              type="checkbox"
-              checked={t.completed}
-              onChange={() => toggle(t.id, t.completed)}
-            />
-            {t.title}
-            <button onClick={() => remove(t.id)}>❌</button>
-          </li>
-        ))}
-      </ul>
+        {/* Add task */}
+        <div className="input-group mb-3">
+          <input
+            className="form-control"
+            placeholder="New task name"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <button className="btn btn-primary" onClick={addTodo}>
+            Add
+          </button>
+        </div>
+
+        {/* Task table */}
+        <table className="table table-hover">
+          <thead className="table-light">
+            <tr>
+              <th>Task Name</th>
+              <th>Completion Date</th>
+              <th className="text-end">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {todos.map((todo) => (
+              <tr key={todo.id}>
+                <td>{todo.title}</td>
+                <td>{todo.completed ? "Completed" : "-"}</td>
+                <td className="text-end">
+                  <i
+                    className="bi bi-pencil-square me-3 text-primary"
+                    style={{ cursor: "pointer" }}
+                    title="Edit"
+                  ></i>
+
+                  <i
+                    className="bi bi-trash text-danger"
+                    style={{ cursor: "pointer" }}
+                    title="Delete"
+                    onClick={() => deleteTodo(todo.id)}
+                  ></i>
+                </td>
+              </tr>
+            ))}
+
+            {todos.length === 0 && (
+              <tr>
+                <td colSpan="3" className="text-center text-muted">
+                  No tasks yet
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
